@@ -104,10 +104,6 @@ html:not(.js) .lang{display:none}
 .sha:empty{display:none}
 .sha code{font-size:11px;word-break:break-all;user-select:all;color:var(--text-soft)}
 
-/* 미리보기 영상 — 게임 위 실제 화면. 판 하나에 맞붙여 테두리 없이 */
-.shot{margin:40px 0 0;background:var(--surface);border-radius:var(--r-window);overflow:hidden;aspect-ratio:16/9}
-.shot video{display:block;width:100%;height:100%;object-fit:cover}
-
 /* SimHub 부속 — 앱과 다른 청중이라 히어로 버튼 줄에서 빼 한 줄 아래 따로 */
 .simhub{padding:0 0 64px}
 .simhub h2{font-size:15px;font-weight:600;color:var(--text-soft);margin:0 0 12px}
@@ -214,11 +210,6 @@ footer a{color:var(--text-soft)}
       <span class="en">Before the first run, add <code>irsdkEnableMem=1</code> to <code>Documents\<wbr>iRacing\<wbr>app.ini</code> for live telemetry.</span>
       <span class="ko">처음 실행하기 전에 <code>Documents\<wbr>iRacing\<wbr>app.ini</code> 에 <code>irsdkEnableMem=1</code> 을 넣어야 라이브 텔레메트리가 들어옵니다.</span>
     </p>
-    <figure class="shot">
-      <video id="preview" src="assets/preview.mp4" poster="assets/preview-poster.jpg" width="960" height="540"
-             autoplay muted loop playsinline preload="metadata"
-             aria-label="DotNetOverlay windows over iRacing: weather, delta, standings, input and relative"></video>
-    </figure>
   </div>
 
   <!-- SimHub 대시 · 플러그인은 앱 릴리스와 따로 Pages 파일로 둔다 — 릴리스로 만들면 위 버튼(첫 릴리스)과
@@ -428,14 +419,6 @@ var LANG = (function () {
   });
   apply();
   return { get: function () { return cur; }, on: function (f) { listeners.push(f); f(cur); } };
-})();
-
-// ── 미리보기 영상 — 움직임 줄이기를 켠 사람에게는 멈춰 두고 컨트롤만 준다
-(function () {
-  var v = document.getElementById('preview');
-  if (v && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    v.removeAttribute('autoplay'); v.pause(); v.controls = true;
-  }
 })();
 
 // ── 릴리스를 GitHub 에서 읽는다 — 버전을 페이지에 박아 두면 릴리스마다 잊는다.
